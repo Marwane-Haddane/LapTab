@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
 namespace LapTab;
@@ -23,6 +24,7 @@ internal sealed class Workspace : Window
         this.settings = settings;
         this.converter = converter;
         Title = "LapTab";
+        Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/LapTab.ico"));
         Width = 730;
         Height = 490;
         MinWidth = 580;

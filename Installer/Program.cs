@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 internal static class Installer
 {
-    internal const string Version = "0.1.1";
+    internal const string Version = "0.1.2";
     private const string Payload = "LapTab.Portable.zip";
 
     [STAThread]
@@ -127,6 +127,7 @@ internal static class Installer
             link.SetPath(target);
             link.SetWorkingDirectory(Path.GetDirectoryName(target));
             link.SetDescription("LapTab for Windows");
+            link.SetIconLocation(target, 0);
             ((IPersistFile)link).Save(path, true);
         }
         finally { Marshal.FinalReleaseComObject(link); }

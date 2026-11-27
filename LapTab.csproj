@@ -8,11 +8,13 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/LapTab.ico</ApplicationIcon>
     <AssemblyName>LapTab</AssemblyName>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/LapTab.ico" />
     <Compile Remove="SpeechWorker/**/*.cs" />
     <Compile Remove="Installer/**/*.cs" />
     <None Include="$(BaseIntermediateOutputPath)LapTab.Speech.exe" Link="LapTab.Speech.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

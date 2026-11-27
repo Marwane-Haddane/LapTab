@@ -6,6 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $projectPath = Join-Path $projectRoot 'LapTab.csproj'
+$iconPath = Join-Path $projectRoot 'Assets\LapTab.ico'
 $version = ([xml](Get-Content -LiteralPath $projectPath -Raw)).Project.PropertyGroup.Version
 $setupOutput = [System.IO.Directory]::CreateDirectory([System.IO.Path]::GetFullPath($OutputDirectory)).FullName
 $setupStage = [System.IO.Directory]::CreateTempSubdirectory('LapTab-setup-').FullName
@@ -24,7 +25,7 @@ try {
     $installer = Join-Path $setupOutput $installerName
     $setupReferences = @('System.Windows.Forms.dll', 'System.IO.Compression.dll') |
         ForEach-Object { '/reference:' + (Join-Path $setupFramework $_) }
-    & (Join-Path $setupFramework 'csc.exe') /nologo /target:winexe /platform:x64 /optimize+ "/out:$installer" "/resource:$payload,LapTab.Portable.zip" @setupReferences (Join-Path $PSScriptRoot 'Program.cs')
+    & (Join-Path $setupFramework 'csc.exe') /nologo /target:winexe /platform:x64 /optimize+ "/out:$installer" "/win32icon:$iconPath" "/resource:$payload,LapTab.Portable.zip" @setupReferences (Join-Path $PSScriptRoot 'Program.cs')
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'LapTab Setup could not be built.' }
     Get-Item -LiteralPath $installer
 }
