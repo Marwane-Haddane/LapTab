@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <WindowsSdkPackageVersion>10.0.19041.56</WindowsSdkPackageVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>LapTab</AssemblyName>
+    <Version>0.1.0</Version>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SpeechWorker/**/*.cs" />
+    <Compile Remove="Installer/**/*.cs" />
+    <None Include="$(BaseIntermediateOutputPath)LapTab.Speech.exe" Link="LapTab.Speech.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CompileOfflineSpeechWorker" BeforeTargets="PrepareForBuild" Inputs="SpeechWorker/Program.cs" Outputs="$(BaseIntermediateOutputPath)LapTab.Speech.exe">
+    <MakeDir Directories="$(BaseIntermediateOutputPath)" />
+    <Exec Command="&quot;$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319\csc.exe&quot; /nologo /target:exe /optimize+ /out:&quot;$(BaseIntermediateOutputPath)LapTab.Speech.exe&quot; /reference:&quot;$(WINDIR)\Microsoft.NET\assembly\GAC_MSIL\System.Speech\v4.0_4.0.0.0__31bf3856ad364e35\System.Speech.dll&quot; SpeechWorker\Program.cs" />
+  </Target>
+</Project>
